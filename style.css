@@ -79,6 +79,28 @@ body {
     transform: translateY(-7vh);
 }
 
+.brand-mark {
+    margin-bottom: 18px;
+    text-align: center;
+    user-select: none;
+}
+
+.brand-title {
+    color: var(--text-color);
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    opacity: 0.82;
+}
+
+.brand-subtitle {
+    margin-top: 6px;
+    color: var(--text-color);
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    opacity: 0.42;
+}
+
 .search-form {
     display: flex; 
     align-items: center;
@@ -111,8 +133,8 @@ body {
 
 /* --- 直达模式核心状态切换 --- */
 .search-form.direct-mode {
-    border-color: var(--direct-color);
-    box-shadow: 0 0 0 2px var(--direct-color), var(--box-shadow);
+    border-color: rgba(66, 153, 225, 0.34);
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1), var(--box-shadow);
 }
 
 .search-form.direct-mode .current-engine {
@@ -129,7 +151,7 @@ body {
 }
 
 .search-form.direct-mode .search-button {
-    background-color: var(--direct-color);
+    background-color: #3b8fd5;
 }
 
 @keyframes badgePop {
@@ -144,9 +166,9 @@ body {
     height: 32px;
     margin-left: 18px;
     padding: 0 12px;
-    border: 1px solid rgba(66, 153, 225, 0.24);
+    border: 1px solid rgba(66, 153, 225, 0.34);
     border-radius: 999px;
-    background-color: rgba(66, 153, 225, 0.1);
+    background-color: rgba(66, 153, 225, 0.16);
     font-size: 14px;
     font-weight: 700;
     color: var(--direct-color);
@@ -218,14 +240,14 @@ input[type="search"]::-webkit-search-results-decoration {
 .engine-menu {
     display: none; 
     position: absolute; 
-    top: calc(100% + 8px); 
+    top: calc(100% + 12px); 
     left: 0;
-    min-width: 200px; 
+    min-width: 190px; 
     background-color: var(--surface-color);
     backdrop-filter: blur(10px); 
     border: 1px solid var(--border-color);
     border-radius: 16px; 
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.13);
     padding: 8px; 
     z-index: 100; 
     list-style: none;
@@ -428,13 +450,13 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .clear-btn.visible {
-    opacity: 0.6;
+    opacity: 0.42;
     transform: scale(1);
     pointer-events: auto;
 }
 
 .clear-btn.visible:hover { 
-    opacity: 1; 
+    opacity: 0.9; 
     color: var(--primary-color); 
     background-color: var(--hover-color); 
 }
@@ -528,11 +550,26 @@ input[type="search"]::-webkit-search-results-decoration {
 /* 低分辨率屏幕优化 */
 @media (max-width: 768px) {
     body {
-        padding: 10px;
+        padding: 10px 8px;
     }
 
     .search-container {
+        width: 100%;
+        max-width: none;
+        padding: 16px 8px;
         transform: translateY(-5vh);
+    }
+
+    .brand-mark {
+        margin-bottom: 14px;
+    }
+
+    .brand-title {
+        font-size: 22px;
+    }
+
+    .brand-subtitle {
+        font-size: 12px;
     }
     
     .search-form { 
@@ -614,8 +651,9 @@ input[type="search"]::-webkit-search-results-decoration {
     }
 
     .engine-menu {
-        min-width: 240px;
-        left: -6px;
+        min-width: 224px;
+        top: calc(100% + 10px);
+        left: -4px;
     }
 }
 
@@ -673,12 +711,12 @@ input[type="search"]::-webkit-search-results-decoration {
 
 .search-button.is-loading::after {
     content: "";
-    width: 18px;
-    height: 18px;
-    border: 2px solid transparent;
-    border-top-color: rgba(255,255,255,0.3);
-    border-right-color: rgba(255,255,255,0.6);
-    border-bottom-color: white;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid transparent;
+    border-top-color: rgba(255,255,255,0.22);
+    border-right-color: rgba(255,255,255,0.46);
+    border-bottom-color: rgba(255,255,255,0.82);
     border-radius: 50%;
     animation: gradientSpin 0.8s linear infinite;
     position: absolute;

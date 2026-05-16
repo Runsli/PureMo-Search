@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateEngineState(name, url) {
         engineNameDisplay.textContent = name;
         state.currentSearchUrl = url;
-        input.placeholder = `使用 ${name} 搜索...`;
+        input.placeholder = '搜索或输入网址';
         
         // 更新菜单项选择状态
         const menuItems = engineMenu.querySelectorAll('li');
@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // 模拟网络延迟
+        // Keep the pressed state perceptible without making search feel slow.
         setTimeout(() => {
             try {
                 window.open(targetUrl, '_blank');
@@ -587,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 searchBtn.classList.remove('is-loading');
             }
-        }, 300); 
+        }, 120); 
     });
 
     // ... 之后的代码保持不变 ...

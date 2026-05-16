@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>简约搜索主页</title>
-    <link rel="stylesheet" href="style.css?v=20260517">
+    <link rel="stylesheet" href="style.css?v=20260518">
 </head>
 <body>
     <main class="search-container">
+        <div class="brand-mark" aria-hidden="true">
+            <div class="brand-title">PureMo Search</div>
+            <div class="brand-subtitle">轻量、专注、快速到达</div>
+        </div>
+
         <form id="search-form" class="search-form" role="search">
             
             <div class="engine-select-wrapper" id="engine-trigger" role="button" aria-haspopup="true" aria-expanded="false" aria-label="切换搜索引擎">
@@ -48,7 +53,7 @@
                 type="search" 
                 id="search-input" 
                 class="search-input" 
-                placeholder="搜索..." 
+                placeholder="搜索或输入网址" 
                 autocomplete="off" 
                 inputmode="search"
                 enterkeyhint="search"
@@ -74,6 +79,6 @@
         </form>
     </main>
     
-    <script src="script.js?v=20260516"></script>
+    <script src="script.js?v=20260518"></script>
 </body>
 </html>
