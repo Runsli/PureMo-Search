@@ -315,24 +315,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!notification) {
             notification = document.createElement('div');
             notification.id = 'notification';
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                background: var(--surface-color);
-                color: var(--text-color);
-                padding: 16px;
-                border-radius: 8px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                z-index: 1000;
-                opacity: 0;
-                transform: translateY(-20px);
-                transition: all 0.3s ease;
-                border: 1px solid var(--border-color);
-                font-size: 14px;
-                max-width: 400px;
-                word-break: break-word;
-            `;
             document.body.appendChild(notification);
         }
         
@@ -440,34 +422,34 @@ document.addEventListener('DOMContentLoaded', () => {
             debouncedToggleClearBtn();
         } else if (cmd === 'help') {
             const helpContent = `
-                <div style="line-height: 1.6;">
-                    <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">自定义搜索引擎帮助</h3>
-                    <div style="margin-bottom: 12px;">
-                        <div style="margin-bottom: 8px; display: flex;">
-                            <code style="background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 4px; margin-right: 10px; flex-shrink: 0;">/add</code>
+                <div>
+                    <h3 class="notification-title">自定义搜索引擎帮助</h3>
+                    <div class="notification-list">
+                        <div class="notification-row">
+                            <code>/add</code>
                             <span>添加搜索引擎: <code>/add &lt;名称&gt; &lt;URL模板&gt; [域名]</code></span>
                         </div>
-                        <div style="margin-bottom: 8px; display: flex;">
-                            <code style="background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 4px; margin-right: 10px; flex-shrink: 0;">/remove</code>
+                        <div class="notification-row">
+                            <code>/remove</code>
                             <span>删除搜索引擎: <code>/remove &lt;名称&gt;</code></span>
                         </div>
-                        <div style="margin-bottom: 8px; display: flex;">
-                            <code style="background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 4px; margin-right: 10px; flex-shrink: 0;">/list</code>
+                        <div class="notification-row">
+                            <code>/list</code>
                             <span>列出所有搜索引擎</span>
                         </div>
-                        <div style="margin-bottom: 8px; display: flex;">
-                            <code style="background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 4px; margin-right: 10px; flex-shrink: 0;">/reset</code>
+                        <div class="notification-row">
+                            <code>/reset</code>
                             <span>重置为默认搜索引擎</span>
                         </div>
-                        <div style="margin-bottom: 8px; display: flex;">
-                            <code style="background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 4px; margin-right: 10px; flex-shrink: 0;">/help</code>
+                        <div class="notification-row">
+                            <code>/help</code>
                             <span>显示此帮助信息</span>
                         </div>
                     </div>
-                    <div style="font-size: 13px; opacity: 0.8;">
-                        <p style="margin: 8px 0;">提示：URL模板中请使用 <code style="background: rgba(0,0,0,0.1); padding: 2px 4px; border-radius: 3px;">{query}</code> 作为查询占位符</p>
-                        <p style="margin: 8px 0;">例如: <code style="background: rgba(0,0,0,0.1); padding: 2px 4px; border-radius: 3px; word-break: break-all;">/add GitHub https://github.com/search?q={query}</code></p>
-                        <p style="margin: 8px 0;">例如: <code style="background: rgba(0,0,0,0.1); padding: 2px 4px; border-radius: 3px; word-break: break-all;">/remove GitHub</code></p>
+                    <div class="notification-note">
+                        <p>提示：URL模板中请使用 <code>{query}</code> 作为查询占位符</p>
+                        <p>例如: <code>/add GitHub https://github.com/search?q={query}</code></p>
+                        <p>例如: <code>/remove GitHub</code></p>
                     </div>
                 </div>
             `;
@@ -530,6 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isDirect) {
             directBadge.textContent = label;
             form.classList.add('direct-mode');
+            toggleMenu(false);
         } else {
             form.classList.remove('direct-mode');
         }

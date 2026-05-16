@@ -6,10 +6,10 @@
     --btn-text-color: #ffffff;
 
     --text-color-light: #333; 
-    --surface-color-light: rgba(255, 255, 255, 0.85); 
-    --border-color-light: rgba(0, 0, 0, 0.1);   
+    --surface-color-light: rgba(255, 255, 255, 0.92); 
+    --border-color-light: rgba(0, 0, 0, 0.08);   
     --hover-color-light: rgba(0, 0, 0, 0.05);
-    --shadow-light: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-light: 0 8px 24px rgba(15, 23, 42, 0.08);
     
     --placeholder-opacity: 0.5;
     --hint-opacity: 0.8;
@@ -32,10 +32,10 @@
     :root {
         --primary-color: var(--primary-color-dark);
         --text-color: #e2e8f0; 
-        --surface-color: rgba(30, 41, 59, 0.85); 
+        --surface-color: rgba(30, 41, 59, 0.9); 
         --border-color: rgba(255, 255, 255, 0.15); 
         --hover-color: rgba(255, 255, 255, 0.1);
-        --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        --box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
         --backdrop-blur: 10px;   
         --hint-opacity: 0.6;
         
@@ -58,7 +58,7 @@ body {
     align-items: center;
     min-height: 100vh;
     background-color: #f0f2f5; /* 简化背景为纯色 */
-    background-image: radial-gradient(#d1d5db 1px, transparent 1px); /* 轻微纹理 */
+    background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px); /* 轻微纹理 */
     background-size: 30px 30px; /* 降低纹理密度 */
     overflow-x: hidden;
     transition: background-color var(--transition-speed) ease-in-out;
@@ -67,7 +67,7 @@ body {
 @media (prefers-color-scheme: dark) { 
     body { 
         background-color: #111827; /* 深色模式纯色背景 */
-        background-image: radial-gradient(#374151 1px, transparent 1px);
+        background-image: radial-gradient(rgba(71, 85, 105, 0.55) 1px, transparent 1px);
     }
 }
 
@@ -76,6 +76,7 @@ body {
     max-width: 800px; 
     padding: 20px; 
     box-sizing: border-box;
+    transform: translateY(-7vh);
 }
 
 .search-form {
@@ -97,15 +98,14 @@ body {
 
 .search-form:focus-within {
     border-color: var(--focus-border-color);
-    transform: scale(1.02); 
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 0 3px rgba(26, 121, 127, 0.16), 0 10px 28px rgba(15, 23, 42, 0.1);
 }
 
 /* 深色模式下更明显的焦点状态 */
 @media (prefers-color-scheme: dark) {
     .search-form:focus-within {
         border-color: var(--focus-border-color);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.2), 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 }
 
@@ -140,26 +140,21 @@ body {
 .direct-badge {
     display: none;
     align-items: center;
-    padding: 0 15px 0 25px;
-    font-size: 15px;
+    max-width: 128px;
+    height: 32px;
+    margin-left: 18px;
+    padding: 0 12px;
+    border: 1px solid rgba(66, 153, 225, 0.24);
+    border-radius: 999px;
+    background-color: rgba(66, 153, 225, 0.1);
+    font-size: 14px;
     font-weight: 700;
     color: var(--direct-color);
-    letter-spacing: 0.5px;
+    letter-spacing: 0.1px;
     white-space: nowrap;
-    position: relative;
     flex-shrink: 0;
-}
-
-.direct-badge::before {
-    content: '['; 
-    margin-right: 2px; 
-    opacity: 0.5;
-}
-
-.direct-badge::after {
-    content: ']'; 
-    margin-left: 2px; 
-    opacity: 0.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* -------------------------- */
@@ -214,13 +209,6 @@ input[type="search"]::-webkit-search-results-decoration {
     white-space: nowrap;
 }
 
-.arrow-icon {
-    font-size: 18px; 
-    opacity: 0.5;
-    transition: transform 0.3s ease;
-    flex-shrink: 0;
-}
-
 .engine-select-wrapper.is-open .arrow-icon { 
     transform: rotate(180deg); 
     color: var(--primary-color); 
@@ -237,7 +225,7 @@ input[type="search"]::-webkit-search-results-decoration {
     backdrop-filter: blur(10px); 
     border: 1px solid var(--border-color);
     border-radius: 16px; 
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
     padding: 8px; 
     z-index: 100; 
     list-style: none;
@@ -274,6 +262,10 @@ input[type="search"]::-webkit-search-results-decoration {
     min-height: 44px;
 }
 
+.engine-menu li.selected {
+    background-color: rgba(26, 121, 127, 0.08);
+}
+
 .engine-menu.active li {
     animation: itemSlideIn 0.2s ease forwards;
 }
@@ -306,6 +298,10 @@ input[type="search"]::-webkit-search-results-decoration {
     .engine-menu li:hover, 
     .engine-menu li.key-active { 
         background-color: rgba(255, 255, 255, 0.15); 
+    }
+
+    .engine-menu li.selected {
+        background-color: rgba(56, 178, 172, 0.16);
     }
 }
 
@@ -423,24 +419,17 @@ input[type="search"]::-webkit-search-results-decoration {
     user-select: none;
     overflow: hidden;
     opacity: 0;
-    transform: scale(0.6);
-    width: 0;
+    transform: scale(0.82);
+    width: 36px;
     height: 36px; 
-    margin-right: 0;
+    margin-right: 10px;
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease, width 0.2s ease, margin-right 0.2s ease, background-color 0.2s ease;
-}
-
-.clear-btn span { 
-    display: block; 
-    line-height: 1; 
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .clear-btn.visible {
     opacity: 0.6;
     transform: scale(1);
-    width: 36px; 
-    margin-right: 10px;
     pointer-events: auto;
 }
 
@@ -465,8 +454,8 @@ input[type="search"]::-webkit-search-results-decoration {
     background-color: var(--primary-color); /* 使用主题色作为背景 */
     color: #ffffff; /* 固定白色文字，确保可读性 */
     border: none;
-    padding: 0 25px; 
-    font-size: 18px;
+    padding: 0 22px; 
+    font-size: 16px;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -482,13 +471,13 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .search-button:hover { 
-    background-color: #156268; /* 悬停时使用更深的主题色 */
+    background-color: #176f75; /* 悬停时使用更深的主题色 */
 }
 
 /* 深色模式下更合适的按钮悬停效果 */
 @media (prefers-color-scheme: dark) {
     .search-button:hover { 
-        background-color: #156268; 
+        background-color: #176f75; 
     }
 }
 
@@ -502,12 +491,32 @@ input[type="search"]::-webkit-search-results-decoration {
     transform: translateY(1px); 
 }
 
+.icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.arrow-icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.55;
+    transition: transform 0.3s ease, opacity 0.3s ease, color 0.3s ease;
+}
+
 /* 增强触摸设备体验 */
 @media (hover: none) and (pointer: coarse) {
     .clear-btn {
         width: 40px;
         height: 40px;
         min-width: 40px;
+        margin-right: 6px;
     }
     
     .engine-menu li {
@@ -521,12 +530,17 @@ input[type="search"]::-webkit-search-results-decoration {
     body {
         padding: 10px;
     }
+
+    .search-container {
+        transform: translateY(-5vh);
+    }
     
     .search-form { 
         height: 56px; 
         min-height: 56px;
         /* 确保在直达模式下也能正确显示 */
         align-items: center;
+        border-radius: 28px;
     }
     
     #current-engine-name, 
@@ -536,16 +550,14 @@ input[type="search"]::-webkit-search-results-decoration {
     
     .engine-select-wrapper { 
         border-right: none; 
-        width: auto; 
-        min-width: 44px;
         justify-content: center;
         /* 移动端时变成半圆形，与右侧搜索按钮一致 */
         border-radius: 50%;
-        margin: 0 6px 0 8px;
+        margin: 0 4px 0 6px;
         /* 确保高度和宽度一致 */
-        width: 44px;
-        height: 44px;
-        min-width: 44px;
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
     }
     
     .current-engine { 
@@ -555,38 +567,55 @@ input[type="search"]::-webkit-search-results-decoration {
         gap: 0;
     }
     
-    .arrow-icon {
-        font-size: 20px; /* 在圆形按钮中稍微大一点 */
-    }
-    
     .direct-badge { 
-        padding: 0 10px 0 15px; 
-        font-size: 14px;
+        max-width: 82px;
+        height: 30px;
+        margin-left: 6px;
+        padding: 0 10px; 
+        font-size: 13px;
+    }
+
+    .search-form.direct-mode .engine-select-wrapper {
+        width: auto;
+        min-width: 0;
+        max-width: 100px;
+        border-radius: 20px;
     }
 
     .search-button { 
-        width: 44px; 
-        height: 44px; 
+        width: 42px; 
+        height: 42px; 
         padding: 0; 
         justify-content: center; 
         border-radius: 50%; 
-        margin: 0 6px 0 0; 
+        margin: 0 6px 0 2px; 
         align-self: center;
-        min-width: 44px;
+        min-width: 42px;
     }
     
     .shortcut-hint { 
         display: none; 
     }
     
-    .clear-btn.visible { 
-        margin-right: 5px; 
-        width: 36px;
-        height: 36px;
+    .clear-btn { 
+        margin-right: 2px; 
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
     }
     
     .search-input {
-        padding: 0 15px;
+        padding: 0 10px;
+        font-size: 16px;
+    }
+
+    .search-form.direct-mode .search-input {
+        padding-left: 8px;
+    }
+
+    .engine-menu {
+        min-width: 240px;
+        left: -6px;
     }
 }
 
@@ -601,12 +630,27 @@ input[type="search"]::-webkit-search-results-decoration {
     }
     
     .search-button {
-        padding: 0 30px;
-        font-size: 18px;
+        padding: 0 26px;
+        font-size: 17px;
     }
     
     .search-button span {
         font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    .search-button.is-loading::after {
+        animation: none;
     }
 }
 
@@ -656,9 +700,9 @@ input[type="search"]::-webkit-search-results-decoration {
     right: 20px;
     background: var(--surface-color);
     color: var(--text-color);
-    padding: 14px 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 14px 16px;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
     z-index: 1000;
     opacity: 0;
     transform: translateY(-20px);
@@ -667,6 +711,8 @@ input[type="search"]::-webkit-search-results-decoration {
     font-size: 14px;
     max-width: 400px;
     word-break: break-word;
+    line-height: 1.6;
+    pointer-events: none;
 }
 
 /* 深色模式下的通知样式 */
@@ -686,57 +732,61 @@ input[type="search"]::-webkit-search-results-decoration {
     font-size: 0.9em;
 }
 
-/* 修复图标撑破布局问题 */
-.material-symbols-outlined {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+.notification-title {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.notification-list {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.notification-row {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.notification-row code,
+.notification-note code {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.notification-row code {
     flex-shrink: 0;
 }
 
-.arrow-icon {
-    font-size: 18px; 
-    width: 18px;
-    height: 18px;
-    opacity: 0.5;
-    transition: transform 0.3s ease;
-    flex-shrink: 0;
+.notification-note {
+    font-size: 13px;
+    opacity: 0.82;
+}
+
+.notification-note p {
+    margin: 8px 0;
+}
+
+.notification-note code {
+    word-break: break-all;
+}
+
+@media (prefers-color-scheme: dark) {
+    .notification-row code,
+    .notification-note code,
+    .notification-code {
+        background: rgba(255, 255, 255, 0.12);
+    }
 }
 
 @media (max-width: 768px) {
     .arrow-icon {
-        font-size: 20px;
         width: 20px;
         height: 20px;
     }
-}
-
-.current-engine .material-symbols-outlined {
-    flex-shrink: 0;
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-}
-
-.search-button span.material-symbols-outlined {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    transform: translateY(1px); 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.clear-btn span {
-    display: block; 
-    line-height: 1; 
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
