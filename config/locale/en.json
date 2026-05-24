@@ -1,0 +1,145 @@
+{
+  "site": {
+    "title": "PureMo Search",
+    "description": "PureMo Search — a lightweight, focused browser start page with multi-engine search and quick shortcuts.",
+    "lang": "en"
+  },
+  "brand": {
+    "title": "PureMo Search",
+    "subtitle": "Lightweight, focused, fast"
+  },
+  "placeholder": {
+    "default": "Search or enter a URL",
+    "rotating": [
+      "Search or enter a URL",
+      "Try gh react hooks",
+      "Try bili tutorials",
+      "Type /help for commands"
+    ],
+    "command": "Enter a command, e.g. /help",
+    "url": "Press Enter to open this URL",
+    "searchIn": "Search in {name}…"
+  },
+  "button": {
+    "search": "Search",
+    "go": "Go",
+    "execute": "Run",
+    "searchLabel": "Search",
+    "goLabel": "Open URL",
+    "executeLabel": "Run command",
+    "searchInLabel": "Search in {name}"
+  },
+  "hint": {
+    "pending": "{name} shortcut · Tab to add a space, then type keywords",
+    "missingKeyword": "Enter keywords, e.g. {prefix} {example}",
+    "defaultKeyword": "keywords",
+    "goUrl": "Open"
+  },
+  "featureHints": "Shortcuts: <kbd>gh</kbd> GitHub · <kbd>bili</kbd> Bilibili · <kbd>yt</kbd> YouTube · <kbd>/help</kbd> manage engines",
+  "engine": {
+    "switchLabel": "Switch search engine, current: {name}",
+    "menuLabel": "Search engines",
+    "preset": "(preset)",
+    "custom": "(custom)",
+    "customDomain": "custom"
+  },
+  "aria": {
+    "clearInput": "Clear input",
+    "closeNotification": "Close notification",
+    "close": "Close",
+    "dismissHints": "Dismiss hints",
+    "langSwitcher": "Switch language"
+  },
+  "confirm": {
+    "resetTitle": "Reset to default search engines?",
+    "resetMessage": "This removes all custom engines and restores presets.",
+    "confirm": "Reset",
+    "cancel": "Cancel",
+    "defaultConfirm": "OK",
+    "defaultCancel": "Cancel"
+  },
+  "notification": {
+    "engineReset": "Search engines reset to defaults",
+    "engineAdded": "Added search engine \"{name}\"",
+    "engineRemoved": "Removed search engine \"{name}\"",
+    "engineExists": "Search engine \"{name}\" already exists",
+    "engineNotFound": "Search engine \"{name}\" not found",
+    "engineListTitle": "Search engines:",
+    "noEngines": "No search engines available",
+    "keepOneEngine": "At least one search engine must remain",
+    "openFailed": "Could not open the result. Check the URL format.",
+    "unknownCommand": "Unknown command: /{cmd}\nType /help for available commands",
+    "addUsage": "Usage: /add <name> <URL template> [domain]",
+    "removeUsage": "Usage: /remove <name>",
+    "queryPlaceholderRequired": "URL template must include a {query} placeholder",
+    "invalidUrl": "Invalid URL format"
+  },
+  "command": {
+    "listItem": "- {name} ({domain}) {type}"
+  },
+  "help": {
+    "title": "Custom search engine help",
+    "commands": [
+      {
+        "name": "/add",
+        "description": "Add a search engine",
+        "usage": "/add <name> <URL template> [domain]"
+      },
+      {
+        "name": "/remove",
+        "description": "Remove a search engine",
+        "usage": "/remove <name>"
+      },
+      {
+        "name": "/list",
+        "description": "List all search engines"
+      },
+      {
+        "name": "/reset",
+        "description": "Reset to default search engines"
+      },
+      {
+        "name": "/help",
+        "description": "Show this help"
+      }
+    ],
+    "notes": [
+      "Tip: use {query} as the search placeholder in URL templates",
+      "Example: /add GitHub https://github.com/search?q={query}",
+      "Example: /remove GitHub",
+      "Note: the wiki shortcut opens /wiki/ article paths instead of a search query"
+    ]
+  },
+  "shortcuts": {
+    "gh": {
+      "name": "GitHub",
+      "url": "https://github.com/search?q=",
+      "example": "react hooks"
+    },
+    "yt": {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=",
+      "example": "lofi music"
+    },
+    "bili": {
+      "name": "Bilibili",
+      "url": "https://search.bilibili.com/all?keyword=",
+      "example": "tutorial"
+    },
+    "wiki": {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/",
+      "example": "JavaScript"
+    },
+    "z": {
+      "name": "Zhihu",
+      "url": "https://www.zhihu.com/search?q=",
+      "example": "programming"
+    },
+    "db": {
+      "name": "Douban",
+      "url": "https://www.douban.com/search?q=",
+      "example": "The Three-Body Problem"
+    }
+  }
+}

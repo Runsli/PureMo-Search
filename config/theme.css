@@ -1,0 +1,135 @@
+:root {
+    --primary-color-light: #1A797F;
+    --primary-color-dark: #38b2ac;
+    --primary-hover-light: #176f75;
+    --primary-hover-dark: #2c9e98;
+    --primary-color: var(--primary-color-light);
+    --primary-hover: var(--primary-hover-light);
+
+    --direct-color: #4299e1;
+    --direct-border: rgba(66, 153, 225, 0.48);
+    --direct-border-pending: rgba(66, 153, 225, 0.28);
+    --direct-ring: rgba(66, 153, 225, 0.14);
+    --direct-ring-pending: rgba(66, 153, 225, 0.07);
+    --direct-badge-bg: rgba(66, 153, 225, 0.18);
+    --direct-badge-bg-pending: rgba(66, 153, 225, 0.1);
+    --direct-button: #3b8fd5;
+    --direct-button-hover: #357abd;
+    --direct-focus-shadow: rgba(66, 153, 225, 0.12);
+
+    --text-color-light: #333;
+    --text-color-dark: #e2e8f0;
+    --surface-color-light: rgba(255, 255, 255, 0.92);
+    --surface-color-dark: rgba(30, 41, 59, 0.9);
+    --border-color-light: rgba(0, 0, 0, 0.08);
+    --border-color-dark: rgba(255, 255, 255, 0.15);
+    --hover-color-light: rgba(0, 0, 0, 0.05);
+    --hover-color-dark: rgba(255, 255, 255, 0.1);
+    --shadow-light: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-dark: 0 10px 28px rgba(0, 0, 0, 0.24);
+
+    --page-bg-light: #f0f2f5;
+    --page-bg-dark: #111827;
+    --page-pattern-light: rgba(148, 163, 184, 0.35);
+    --page-pattern-dark: rgba(71, 85, 105, 0.55);
+
+    --focus-ring-light: rgba(26, 121, 127, 0.16);
+    --focus-ring-dark: rgba(56, 178, 172, 0.2);
+    --focus-shadow-light: 0 10px 28px rgba(15, 23, 42, 0.1);
+    --focus-shadow-dark: 0 10px 28px rgba(0, 0, 0, 0.28);
+
+    --engine-selected-light: rgba(26, 121, 127, 0.08);
+    --engine-selected-dark: rgba(56, 178, 172, 0.16);
+    --engine-panel-shadow: 0 18px 36px rgba(15, 23, 42, 0.13);
+    --engine-inset-light: rgba(0, 0, 0, 0.05);
+    --engine-inset-dark: rgba(255, 255, 255, 0.05);
+    --engine-bg-light: rgba(0, 0, 0, 0.02);
+    --engine-bg-dark: rgba(255, 255, 255, 0.03);
+
+    --hints-bg-light: rgba(0, 0, 0, 0.03);
+    --hints-bg-dark: rgba(255, 255, 255, 0.04);
+    --kbd-bg-light: rgba(0, 0, 0, 0.04);
+    --kbd-bg-dark: rgba(255, 255, 255, 0.08);
+    --shortcut-bg-light: rgba(0, 0, 0, 0.04);
+    --shortcut-border-light: rgba(0, 0, 0, 0.1);
+    --shortcut-bg-dark: rgba(255, 255, 255, 0.1);
+    --shortcut-border-dark: rgba(255, 255, 255, 0.15);
+    --shortcut-border-bottom-dark: rgba(255, 255, 255, 0.2);
+    --shortcut-text-dark: #cbd5e0;
+
+    --code-bg-light: rgba(0, 0, 0, 0.1);
+    --code-bg-dark: rgba(255, 255, 255, 0.12);
+    --notification-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+    --notification-bg-dark: rgba(30, 41, 59, 0.95);
+    --notification-border-dark: rgba(255, 255, 255, 0.2);
+    --clear-hover-dark: rgba(255, 255, 255, 0.15);
+    --engine-hover-dark: rgba(255, 255, 255, 0.15);
+
+    --hint-error-light: #c53030;
+    --hint-error-dark: #fc8181;
+    --hint-error: var(--hint-error-light);
+    --placeholder-opacity: 0.5;
+    --hint-opacity: 0.8;
+
+    --text-color: var(--text-color-light);
+    --surface-color: var(--surface-color-light);
+    --border-color: var(--border-color-light);
+    --hover-color: var(--hover-color-light);
+    --box-shadow: var(--shadow-light);
+    --page-bg: var(--page-bg-light);
+    --page-pattern: var(--page-pattern-light);
+    --focus-ring: var(--focus-ring-light);
+    --focus-shadow: var(--focus-shadow-light);
+    --engine-selected: var(--engine-selected-light);
+    --engine-inset: var(--engine-inset-light);
+    --engine-bg: var(--engine-bg-light);
+    --hints-bg: var(--hints-bg-light);
+    --kbd-bg: var(--kbd-bg-light);
+    --code-bg: var(--code-bg-light);
+
+    --layout-offset-top: clamp(12vh, 18vh, 24vh);
+    --layout-offset-bottom: clamp(8vh, 12vh, 16vh);
+    --layout-offset-top-mobile: clamp(10vh, 14vh, 18vh);
+
+    --search-radius: 40px;
+    --backdrop-blur: 10px;
+    --transition-speed: 0.3s;
+
+    --focus-border-color: var(--primary-color);
+    --btn-text-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: var(--primary-color-dark);
+        --primary-hover: var(--primary-hover-dark);
+        --text-color: var(--text-color-dark);
+        --surface-color: var(--surface-color-dark);
+        --border-color: var(--border-color-dark);
+        --hover-color: var(--hover-color-dark);
+        --box-shadow: var(--shadow-dark);
+        --page-bg: var(--page-bg-dark);
+        --page-pattern: var(--page-pattern-dark);
+        --focus-ring: var(--focus-ring-dark);
+        --focus-shadow: var(--focus-shadow-dark);
+        --engine-selected: var(--engine-selected-dark);
+        --engine-inset: var(--engine-inset-dark);
+        --engine-bg: var(--engine-bg-dark);
+        --hints-bg: var(--hints-bg-dark);
+        --kbd-bg: var(--kbd-bg-dark);
+        --code-bg: var(--code-bg-dark);
+        --hint-error: var(--hint-error-dark);
+        --hint-opacity: 0.6;
+        --focus-border-color: var(--primary-color-dark);
+
+        --direct-border: rgba(96, 165, 250, 0.52);
+        --direct-border-pending: rgba(96, 165, 250, 0.32);
+        --direct-ring: rgba(96, 165, 250, 0.18);
+        --direct-ring-pending: rgba(96, 165, 250, 0.09);
+        --direct-badge-bg: rgba(96, 165, 250, 0.22);
+        --direct-badge-bg-pending: rgba(96, 165, 250, 0.12);
+        --direct-button: #4a9ae6;
+        --direct-button-hover: #3d8fd9;
+        --direct-focus-shadow: rgba(96, 165, 250, 0.16);
+    }
+}

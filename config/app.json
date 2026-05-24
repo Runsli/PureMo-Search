@@ -1,0 +1,41 @@
+{
+  "site": {
+    "themeColor": "#1A797F",
+    "favicon": "favicon.svg?v=1"
+  },
+  "i18n": {
+    "defaultLocale": "zh",
+    "fallbackLocale": "en",
+    "locales": {
+      "zh": {
+        "label": "简体中文",
+        "nativeLabel": "中文"
+      },
+      "en": {
+        "label": "English",
+        "nativeLabel": "EN"
+      }
+    }
+  },
+  "storageKeys": {
+    "customEngines": "customSearchEngines",
+    "selectedEngineName": "selectedEngineName",
+    "selectedEngineUrl": "selectedEngineUrl",
+    "featureHintsDismissed": "featureHintsDismissed",
+    "engineMenuSeen": "engineMenuSeen",
+    "preferredLocale": "preferredLocale"
+  },
+  "settings": {
+    "defaultEngine": "Bing",
+    "placeholderRotateInterval": 4000,
+    "placeholderFadeMs": 150,
+    "notificationDuration": 5000,
+    "helpNotificationDuration": 10000,
+    "inputHintErrorDuration": 4000,
+    "searchLoadingDelay": 120,
+    "clearButtonDebounce": 100,
+    "autofocusDesktopOnly": true,
+    "openInNewTab": true,
+    "urlPattern": "^(https?:\\/\\/)?([\\da-z.-]+)\\.([a-z.]{2,6})([/\\w .-]*)*\\/?$"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "site": {
+    "title": "PureMo Search",
+    "description": "PureMo Search — 轻量、专注的浏览器搜索起始页，支持多引擎切换与快捷直达。",
+    "lang": "zh"
+  },
+  "brand": {
+    "title": "PureMo Search",
+    "subtitle": "轻量、专注、快速到达"
+  },
+  "placeholder": {
+    "default": "搜索或输入网址",
+    "rotating": [
+      "搜索或输入网址",
+      "试试 gh react hooks",
+      "试试 bili 教程",
+      "输入 /help 查看命令"
+    ],
+    "command": "输入命令，如 /help",
+    "url": "回车前往该网址",
+    "searchIn": "在 {name} 中搜索…"
+  },
+  "button": {
+    "search": "搜索",
+    "go": "前往",
+    "execute": "执行",
+    "searchLabel": "执行搜索",
+    "goLabel": "前往网址",
+    "executeLabel": "执行命令",
+    "searchInLabel": "在 {name} 中搜索"
+  },
+  "hint": {
+    "pending": "{name} 直达 · 按 Tab 补全空格，继续输入关键词",
+    "missingKeyword": "请输入关键词，例如：{prefix} {example}",
+    "defaultKeyword": "关键词",
+    "goUrl": "跳转"
+  },
+  "featureHints": "快捷直达：<kbd>gh</kbd> GitHub · <kbd>bili</kbd> Bilibili · <kbd>yt</kbd> YouTube · <kbd>/help</kbd> 管理引擎",
+  "engine": {
+    "switchLabel": "切换搜索引擎，当前：{name}",
+    "menuLabel": "搜索引擎选择",
+    "preset": "(预设)",
+    "custom": "(自定义)",
+    "customDomain": "自定义"
+  },
+  "aria": {
+    "clearInput": "清除输入",
+    "closeNotification": "关闭通知",
+    "close": "关闭",
+    "dismissHints": "关闭提示",
+    "langSwitcher": "切换语言"
+  },
+  "confirm": {
+    "resetTitle": "恢复默认搜索引擎？",
+    "resetMessage": "这将删除所有自定义引擎并恢复预设引擎。",
+    "confirm": "恢复",
+    "cancel": "取消",
+    "defaultConfirm": "确定",
+    "defaultCancel": "取消"
+  },
+  "notification": {
+    "engineReset": "已恢复默认搜索引擎",
+    "engineAdded": "已添加搜索引擎 \"{name}\"",
+    "engineRemoved": "已删除搜索引擎 \"{name}\"",
+    "engineExists": "搜索引擎 \"{name}\" 已存在",
+    "engineNotFound": "未找到搜索引擎 \"{name}\"",
+    "engineListTitle": "搜索引擎列表：",
+    "noEngines": "没有可用的搜索引擎",
+    "keepOneEngine": "必须至少保留一个搜索引擎",
+    "openFailed": "无法打开搜索结果，请检查URL格式",
+    "unknownCommand": "未知命令: /{cmd}\n输入 /help 查看可用命令",
+    "addUsage": "用法: /add <名称> <URL模板> [域名]",
+    "removeUsage": "用法: /remove <名称>",
+    "queryPlaceholderRequired": "URL模板必须包含 {query} 占位符",
+    "invalidUrl": "URL格式不正确"
+  },
+  "command": {
+    "listItem": "- {name} ({domain}) {type}"
+  },
+  "help": {
+    "title": "自定义搜索引擎帮助",
+    "commands": [
+      {
+        "name": "/add",
+        "description": "添加搜索引擎",
+        "usage": "/add <名称> <URL模板> [域名]"
+      },
+      {
+        "name": "/remove",
+        "description": "删除搜索引擎",
+        "usage": "/remove <名称>"
+      },
+      {
+        "name": "/list",
+        "description": "列出所有搜索引擎"
+      },
+      {
+        "name": "/reset",
+        "description": "重置为默认搜索引擎"
+      },
+      {
+        "name": "/help",
+        "description": "显示此帮助信息"
+      }
+    ],
+    "notes": [
+      "提示：URL模板中请使用 {query} 作为查询占位符",
+      "例如: /add GitHub https://github.com/search?q={query}",
+      "例如: /remove GitHub",
+      "说明：wiki 直达使用 /wiki/ 词条路径，与其他搜索型 shortcut 行为不同"
+    ]
+  },
+  "shortcuts": {
+    "gh": {
+      "name": "GitHub",
+      "url": "https://github.com/search?q=",
+      "example": "react hooks"
+    },
+    "yt": {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=",
+      "example": "lofi music"
+    },
+    "bili": {
+      "name": "Bilibili",
+      "url": "https://search.bilibili.com/all?keyword=",
+      "example": "教程"
+    },
+    "wiki": {
+      "name": "维基百科",
+      "url": "https://zh.wikipedia.org/wiki/",
+      "example": "JavaScript"
+    },
+    "z": {
+      "name": "知乎",
+      "url": "https://www.zhihu.com/search?q=",
+      "example": "编程入门"
+    },
+    "db": {
+      "name": "豆瓣",
+      "url": "https://www.douban.com/search?q=",
+      "example": "三体"
+    }
+  }
+}

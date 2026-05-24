@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Bing",
+    "url": "https://www.bing.com/search?q=",
+    "domain": "bing.com",
+    "abbr": "Bi"
+  },
+  {
+    "name": "Google",
+    "url": "https://www.google.com/search?q=",
+    "domain": "google.com",
+    "abbr": "G"
+  },
+  {
+    "name": "Baidu",
+    "url": "https://www.baidu.com/s?wd=",
+    "domain": "baidu.com",
+    "abbr": "Bd"
+  }
+]

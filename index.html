@@ -1,24 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>简约搜索主页</title>
-    <link rel="stylesheet" href="style.css?v=20260518">
+    <meta name="description" content="PureMo Search — a lightweight browser start page with multi-engine search and quick shortcuts.">
+    <meta name="theme-color" content="#1A797F">
+    <title>PureMo Search</title>
+    <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css?v=20260602">
 </head>
 <body>
     <main class="search-container">
-        <div class="brand-mark" aria-hidden="true">
-            <div class="brand-title">PureMo Search</div>
-            <div class="brand-subtitle">轻量、专注、快速到达</div>
-        </div>
+        <header class="brand-mark">
+            <div id="lang-switcher" class="lang-switcher"></div>
+            <h1 class="brand-title">PureMo Search</h1>
+            <p class="brand-subtitle">Lightweight, focused, fast</p>
+        </header>
 
         <form id="search-form" class="search-form" role="search">
             
-            <div class="engine-select-wrapper" id="engine-trigger" role="button" aria-haspopup="true" aria-expanded="false" aria-label="切换搜索引擎">
+            <div class="engine-select-wrapper" id="engine-trigger" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch search engine">
                 <!-- 默认搜索引擎显示 -->
                 <div class="current-engine" id="current-engine-ui">
                     <span id="current-engine-name">Bing</span>
+                    <span id="current-engine-abbr" class="engine-abbr" aria-hidden="true">Bi</span>
                     <svg class="icon arrow-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M7 10l5 5 5-5" />
                     </svg>
@@ -27,58 +32,47 @@
                 <!-- 直达模式标签显示 -->
                 <div id="direct-badge" class="direct-badge">GitHub</div>
 
-                <ul id="engine-menu" class="engine-menu" role="listbox" aria-label="搜索引擎选择">
-                    <li role="option" data-name="Bing" data-url="https://www.bing.com/search?q=" class="selected" id="engine-option-0" aria-selected="true">
-                        <div class="engine-info">
-                            <span class="engine-main">Bing</span>
-                            <span class="engine-desc">bing.com</span>
-                        </div>
-                    </li>
-                    <li role="option" data-name="Google" data-url="https://www.google.com/search?q=" id="engine-option-1" aria-selected="false">
-                        <div class="engine-info">
-                            <span class="engine-main">Google</span>
-                            <span class="engine-desc">google.com</span>
-                        </div>
-                    </li>
-                    <li role="option" data-name="Baidu" data-url="https://www.baidu.com/s?wd=" id="engine-option-2" aria-selected="false">
-                        <div class="engine-info">
-                            <span class="engine-main">Baidu</span>
-                            <span class="engine-desc">baidu.com</span>
-                        </div>
-                    </li>
-                </ul>
+                <ul id="engine-menu" class="engine-menu" role="listbox" aria-label="Search engines"></ul>
             </div>
             
             <input 
                 type="search" 
                 id="search-input" 
                 class="search-input" 
-                placeholder="搜索或输入网址" 
+                placeholder="Search or enter a URL" 
                 autocomplete="off" 
                 inputmode="search"
                 enterkeyhint="search"
-                required
-                autofocus
             >
 
             <div class="shortcut-hint" aria-hidden="true">/</div>
 
-            <div id="clear-btn" class="clear-btn" role="button" aria-label="清除输入" tabindex="0">
+            <div id="clear-btn" class="clear-btn" role="button" aria-label="Clear input" tabindex="0">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
             </div>
             
-            <button type="submit" class="search-button" aria-label="执行搜索">
-                <span class="button-text">搜索</span>
+            <button type="submit" class="search-button" aria-label="Search">
+                <span class="button-text" id="search-button-text">Search</span>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="6.5" />
                     <path d="M16 16l4 4" />
                 </svg>
             </button>
         </form>
+
+        <p id="input-hint" class="input-hint" aria-live="polite"></p>
+
+        <div id="feature-hints" class="feature-hints">
+            <p class="feature-hints-text">
+                Shortcuts: <kbd>gh</kbd> GitHub · <kbd>bili</kbd> Bilibili · <kbd>yt</kbd> YouTube · <kbd>/help</kbd> manage engines
+            </p>
+            <button type="button" id="dismiss-hints" class="feature-hints-dismiss" aria-label="Dismiss hints">×</button>
+        </div>
     </main>
     
-    <script src="script.js?v=20260518"></script>
+    <script src="config/load-config.js?v=20260602"></script>
+    <script src="script.js?v=20260602"></script>
 </body>
 </html>

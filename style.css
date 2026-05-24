@@ -1,48 +1,4 @@
-:root {
-    --primary-color-light: #1A797F;
-    --primary-color-dark: #1A797F; /* 改为与浅色相同的颜色 */
-    --primary-color: var(--primary-color-light);
-    --direct-color: #4299e1; /* 直达模式的颜色 */
-    --btn-text-color: #ffffff;
-
-    --text-color-light: #333; 
-    --surface-color-light: rgba(255, 255, 255, 0.92); 
-    --border-color-light: rgba(0, 0, 0, 0.08);   
-    --hover-color-light: rgba(0, 0, 0, 0.05);
-    --shadow-light: 0 8px 24px rgba(15, 23, 42, 0.08);
-    
-    --placeholder-opacity: 0.5;
-    --hint-opacity: 0.8;
-    
-    --text-color: var(--text-color-light);
-    --surface-color: var(--surface-color-light);
-    --border-color: var(--border-color-light);
-    --hover-color: var(--hover-color-light);
-    --box-shadow: var(--shadow-light);
-    
-    --search-radius: 40px; 
-    --backdrop-blur: 10px;
-    --transition-speed: 0.3s;
-    
-    /* 优化：添加焦点边框颜色 */
-    --focus-border-color: var(--primary-color);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --primary-color: var(--primary-color-dark);
-        --text-color: #e2e8f0; 
-        --surface-color: rgba(30, 41, 59, 0.9); 
-        --border-color: rgba(255, 255, 255, 0.15); 
-        --hover-color: rgba(255, 255, 255, 0.1);
-        --box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
-        --backdrop-blur: 10px;   
-        --hint-opacity: 0.6;
-        
-        /* 深色模式下更明显的焦点边框 */
-        --focus-border-color: #38b2ac;
-    }
-}
+@import url('config/theme.css');
 
 * { 
     box-sizing: border-box; 
@@ -55,20 +11,14 @@ body {
     color: var(--text-color);
     display: flex;
     justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background-color: #f0f2f5; /* 简化背景为纯色 */
-    background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px); /* 轻微纹理 */
-    background-size: 30px 30px; /* 降低纹理密度 */
+    align-items: flex-start;
+    min-height: 100dvh;
+    padding: var(--layout-offset-top) clamp(12px, 3vw, 24px) var(--layout-offset-bottom);
+    background-color: var(--page-bg);
+    background-image: radial-gradient(var(--page-pattern) 1px, transparent 1px);
+    background-size: 30px 30px;
     overflow-x: hidden;
     transition: background-color var(--transition-speed) ease-in-out;
-}
-
-@media (prefers-color-scheme: dark) { 
-    body { 
-        background-color: #111827; /* 深色模式纯色背景 */
-        background-image: radial-gradient(rgba(71, 85, 105, 0.55) 1px, transparent 1px);
-    }
 }
 
 .search-container { 
@@ -76,29 +26,159 @@ body {
     max-width: 800px; 
     padding: 20px; 
     box-sizing: border-box;
-    transform: translateY(-7vh);
+    margin-inline: auto;
 }
 
 .brand-mark {
+    position: relative;
     margin-bottom: 18px;
     text-align: center;
     user-select: none;
 }
 
-.brand-title {
+.lang-switcher {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 4px;
+}
+
+.lang-switcher-btn {
+    border: 1px solid var(--border-color);
+    background: var(--surface-color);
     color: var(--text-color);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lang-switcher-btn:hover:not(:disabled) {
+    opacity: 1;
+    border-color: var(--primary-color);
+}
+
+.lang-switcher-btn[aria-current="true"] {
+    opacity: 1;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: var(--engine-bg);
+}
+
+.lang-switcher-btn:disabled {
+    cursor: default;
+}
+
+.brand-title {
+    margin: 0;
+    color: var(--primary-color);
     font-size: clamp(20px, 4vw, 28px);
     font-weight: 700;
     letter-spacing: -0.4px;
-    opacity: 0.82;
 }
 
 .brand-subtitle {
-    margin-top: 6px;
+    margin: 6px 0 0;
     color: var(--text-color);
     font-size: 13px;
     letter-spacing: 0.8px;
-    opacity: 0.42;
+    opacity: 0.45;
+}
+
+.input-hint {
+    margin: 10px 0 0;
+    min-height: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--direct-color);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.input-hint.visible {
+    opacity: 0.82;
+    transform: translateY(0);
+}
+
+.input-hint.is-error {
+    color: var(--hint-error);
+}
+
+.feature-hints {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--hints-bg);
+    border: 1px solid var(--border-color);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.feature-hints.is-hidden {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+}
+
+.feature-hints-text {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-color);
+    opacity: 0.55;
+    text-align: center;
+}
+
+.feature-hints kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    margin: 0 1px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--kbd-bg);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.feature-hints-dismiss {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color);
+    opacity: 0.45;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.feature-hints-dismiss:hover {
+    opacity: 0.85;
+    background: var(--hover-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    .feature-hints {
+        background: var(--hints-bg);
+    }
+
+    .feature-hints kbd {
+        background: var(--kbd-bg);
+    }
 }
 
 .search-form {
@@ -110,7 +190,10 @@ body {
     border: 1px solid var(--border-color);
     border-radius: var(--search-radius); 
     box-shadow: var(--box-shadow);
-    transition: all 0.3s ease;
+    transition:
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        border-style 0.15s ease;
     position: relative;
     height: 64px;
     padding-right: 0; 
@@ -120,21 +203,19 @@ body {
 
 .search-form:focus-within {
     border-color: var(--focus-border-color);
-    box-shadow: 0 0 0 3px rgba(26, 121, 127, 0.16), 0 10px 28px rgba(15, 23, 42, 0.1);
-}
-
-/* 深色模式下更明显的焦点状态 */
-@media (prefers-color-scheme: dark) {
-    .search-form:focus-within {
-        border-color: var(--focus-border-color);
-        box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.2), 0 10px 28px rgba(0, 0, 0, 0.28);
-    }
+    box-shadow: 0 0 0 3px var(--focus-ring), var(--focus-shadow);
 }
 
 /* --- 直达模式核心状态切换 --- */
 .search-form.direct-mode {
-    border-color: rgba(66, 153, 225, 0.34);
-    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1), var(--box-shadow);
+    border-style: solid;
+    border-color: var(--direct-border);
+    box-shadow: 0 0 0 3px var(--direct-ring), var(--box-shadow);
+}
+
+.search-form.direct-mode:focus-within {
+    border-color: var(--direct-border);
+    box-shadow: 0 0 0 3px var(--direct-ring), 0 10px 28px var(--direct-focus-shadow);
 }
 
 .search-form.direct-mode .current-engine {
@@ -143,7 +224,11 @@ body {
 
 .search-form.direct-mode .direct-badge {
     display: flex; /* 显示文字标签 */
-    animation: badgePop 0.3s ease;
+    opacity: 1;
+    border-style: solid;
+    border-color: var(--direct-border);
+    background-color: var(--direct-badge-bg);
+    animation: badgePop 0.2s ease;
 }
 
 .search-form.direct-mode .search-input {
@@ -151,11 +236,47 @@ body {
 }
 
 .search-form.direct-mode .search-button {
-    background-color: #3b8fd5;
+    background-color: var(--direct-button);
+}
+
+.search-form.direct-mode .search-button:hover {
+    background-color: var(--direct-button-hover);
+}
+
+.search-form.direct-pending {
+    border-style: dashed;
+    border-color: var(--direct-border-pending);
+    box-shadow: 0 0 0 2px var(--direct-ring-pending), var(--box-shadow);
+}
+
+.search-form.direct-pending:focus-within {
+    border-color: var(--direct-border-pending);
+    box-shadow: 0 0 0 2px var(--direct-ring-pending), var(--box-shadow);
+}
+
+.search-form.direct-pending .current-engine {
+    display: none;
+}
+
+.search-form.direct-pending .direct-badge {
+    display: flex;
+    opacity: 0.78;
+    border-style: dashed;
+    border-color: var(--direct-border-pending);
+    background-color: var(--direct-badge-bg-pending);
+    animation: none;
+}
+
+.search-form.direct-pending .search-input {
+    caret-color: var(--direct-color);
+}
+
+.search-form.direct-pending .search-button {
+    background-color: var(--primary-color);
 }
 
 @keyframes badgePop {
-    from { opacity: 0; transform: scale(0.8) translateX(-10px); }
+    from { opacity: 0; transform: scale(0.94) translateX(-4px); }
     to { opacity: 1; transform: scale(1) translateX(0); }
 }
 
@@ -166,9 +287,9 @@ body {
     height: 32px;
     margin-left: 18px;
     padding: 0 12px;
-    border: 1px solid rgba(66, 153, 225, 0.34);
+    border: 1px solid var(--direct-border-pending);
     border-radius: 999px;
-    background-color: rgba(66, 153, 225, 0.16);
+    background-color: var(--direct-badge-bg-pending);
     font-size: 14px;
     font-weight: 700;
     color: var(--direct-color);
@@ -177,6 +298,12 @@ body {
     flex-shrink: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    transition:
+        opacity 0.28s ease,
+        border-color 0.28s ease,
+        background-color 0.28s ease,
+        border-style 0.15s ease,
+        transform 0.28s ease;
 }
 
 /* -------------------------- */
@@ -198,9 +325,9 @@ input[type="search"]::-webkit-search-results-decoration {
     align-items: center;
     flex-shrink: 0;
     min-width: 0; /* 允许收缩 */
-    background-color: rgba(0, 0, 0, 0.02);
+    background-color: var(--engine-bg);
     transition: background-color 0.2s ease;
-    box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.05);
+    box-shadow: inset -1px 0 0 var(--engine-inset);
     /* 添加圆角以匹配整体表单 */
     border-radius: var(--search-radius) 0 0 var(--search-radius);
 }
@@ -210,10 +337,26 @@ input[type="search"]::-webkit-search-results-decoration {
     background-color: var(--hover-color);
 }
 
+.engine-select-wrapper:focus-visible {
+    outline: 2px solid var(--focus-border-color);
+    outline-offset: -2px;
+}
+
+.engine-menu li:focus-visible {
+    outline: 2px solid var(--focus-border-color);
+    outline-offset: -2px;
+}
+
+.clear-btn:focus-visible {
+    outline: 2px solid var(--focus-border-color);
+    outline-offset: 2px;
+    opacity: 0.92;
+}
+
 @media (prefers-color-scheme: dark) {
     .engine-select-wrapper {
-        background-color: rgba(255, 255, 255, 0.03);
-        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.05);
+        background-color: var(--engine-bg);
+        box-shadow: inset -1px 0 0 var(--engine-inset);
     }
 }
 
@@ -229,6 +372,14 @@ input[type="search"]::-webkit-search-results-decoration {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.engine-abbr {
+    display: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    line-height: 1;
 }
 
 .engine-select-wrapper.is-open .arrow-icon { 
@@ -247,28 +398,30 @@ input[type="search"]::-webkit-search-results-decoration {
     backdrop-filter: blur(10px); 
     border: 1px solid var(--border-color);
     border-radius: 16px; 
-    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.13);
+    box-shadow: var(--engine-panel-shadow);
     padding: 8px; 
     z-index: 100; 
     list-style: none;
     transform-origin: top left;
-    transform: translateZ(0);
-    will-change: transform;
 }
 
 .engine-menu.active { 
     display: block; 
-    animation: menuShow 0.25s ease forwards; 
+    animation: menuShow 0.18s ease forwards; 
+}
+
+.engine-menu.active.no-enter-animation {
+    animation: none;
 }
 
 @keyframes menuShow {
     from { 
         opacity: 0; 
-        transform: scale(0.95) translateY(-10px); 
+        transform: translateY(-6px); 
     }
     to { 
         opacity: 1; 
-        transform: scale(1) translateY(0); 
+        transform: translateY(0); 
     }
 }
 
@@ -277,7 +430,7 @@ input[type="search"]::-webkit-search-results-decoration {
     padding: 12px 16px; 
     border-radius: 12px; 
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
     display: flex; 
     align-items: center;
     margin-bottom: 2px;
@@ -285,28 +438,7 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .engine-menu li.selected {
-    background-color: rgba(26, 121, 127, 0.08);
-}
-
-.engine-menu.active li {
-    animation: itemSlideIn 0.2s ease forwards;
-}
-
-.engine-menu.active li:nth-child(1) { 
-    animation-delay: 0.05s; 
-}
-
-.engine-menu.active li:nth-child(2) { 
-    animation-delay: 0.1s; 
-}
-
-.engine-menu.active li:nth-child(3) { 
-    animation-delay: 0.15s; 
-}
-
-@keyframes itemSlideIn {
-    from { opacity: 0; transform: translateX(-8px); }
-    to { opacity: 1; transform: translateX(0); }
+    background-color: var(--engine-selected);
 }
 
 .engine-menu li:hover, 
@@ -315,15 +447,14 @@ input[type="search"]::-webkit-search-results-decoration {
     transform: translateX(4px);
 }
 
-/* 深色模式下更明显的悬停效果 */
 @media (prefers-color-scheme: dark) {
     .engine-menu li:hover, 
     .engine-menu li.key-active { 
-        background-color: rgba(255, 255, 255, 0.15); 
+        background-color: var(--engine-hover-dark); 
     }
 
     .engine-menu li.selected {
-        background-color: rgba(56, 178, 172, 0.16);
+        background-color: var(--engine-selected);
     }
 }
 
@@ -377,11 +508,17 @@ input[type="search"]::-webkit-search-results-decoration {
     caret-color: var(--primary-color);
     caret-shape: block;
     min-width: 0; /* 允许在小屏幕上收缩 */
+    transition: caret-color 0.28s ease;
 }
 
 .search-input::placeholder { 
     color: var(--text-color); 
-    opacity: var(--placeholder-opacity); 
+    opacity: var(--placeholder-opacity);
+    transition: opacity 0.15s ease;
+}
+
+.search-input.placeholder-fading::placeholder {
+    opacity: 0;
 }
 
 /* 深色模式下更清晰的占位符文本 */
@@ -401,8 +538,8 @@ input[type="search"]::-webkit-search-results-decoration {
     font-weight: 600;
     font-family: -apple-system, system-ui, sans-serif;
     color: var(--text-color);
-    background-color: rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: var(--shortcut-bg-light);
+    border: 1px solid var(--shortcut-border-light);
     border-bottom-width: 2px; 
     border-radius: 6px; 
     margin-right: 15px;
@@ -415,10 +552,10 @@ input[type="search"]::-webkit-search-results-decoration {
 
 @media (prefers-color-scheme: dark) {
     .shortcut-hint { 
-        background-color: rgba(255, 255, 255, 0.1); 
-        border-color: rgba(255, 255, 255, 0.15);
-        border-bottom-color: rgba(255, 255, 255, 0.2);
-        color: #cbd5e0; /* 更亮的文字颜色 */
+        background-color: var(--shortcut-bg-dark); 
+        border-color: var(--shortcut-border-dark);
+        border-bottom-color: var(--shortcut-border-bottom-dark);
+        color: var(--shortcut-text-dark);
     }
 }
 
@@ -450,21 +587,25 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .clear-btn.visible {
-    opacity: 0.42;
+    opacity: 0.6;
     transform: scale(1);
     pointer-events: auto;
 }
 
 .clear-btn.visible:hover { 
-    opacity: 0.9; 
+    opacity: 0.92; 
     color: var(--primary-color); 
     background-color: var(--hover-color); 
 }
 
 /* 深色模式下更明显的清除按钮 */
 @media (prefers-color-scheme: dark) {
+    .clear-btn.visible {
+        opacity: 0.68;
+    }
+
     .clear-btn.visible:hover { 
-        background-color: rgba(255, 255, 255, 0.15); 
+        background-color: var(--clear-hover-dark); 
     }
 }
 
@@ -473,14 +614,16 @@ input[type="search"]::-webkit-search-results-decoration {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--primary-color); /* 使用主题色作为背景 */
-    color: #ffffff; /* 固定白色文字，确保可读性 */
+    background-color: var(--primary-color);
+    color: var(--btn-text-color);
     border: none;
     padding: 0 22px; 
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition:
+        background-color 0.28s ease,
+        transform 0.2s ease;
     
     height: calc(100% + 2px); 
     margin: -1px -1px -1px 0;
@@ -493,13 +636,13 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 .search-button:hover { 
-    background-color: #176f75; /* 悬停时使用更深的主题色 */
+    background-color: var(--primary-hover);
 }
 
 /* 深色模式下更合适的按钮悬停效果 */
 @media (prefers-color-scheme: dark) {
     .search-button:hover { 
-        background-color: #176f75; 
+        background-color: var(--primary-hover);
     }
 }
 
@@ -550,14 +693,13 @@ input[type="search"]::-webkit-search-results-decoration {
 /* 低分辨率屏幕优化 */
 @media (max-width: 768px) {
     body {
-        padding: 10px 8px;
+        padding: var(--layout-offset-top-mobile) 8px var(--layout-offset-bottom);
     }
 
     .search-container {
         width: 100%;
         max-width: none;
         padding: 16px 8px;
-        transform: translateY(-5vh);
     }
 
     .brand-mark {
@@ -571,6 +713,16 @@ input[type="search"]::-webkit-search-results-decoration {
     .brand-subtitle {
         font-size: 12px;
     }
+
+    .feature-hints {
+        margin-top: 12px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .feature-hints-text {
+        font-size: 11px;
+    }
     
     .search-form { 
         height: 56px; 
@@ -580,9 +732,14 @@ input[type="search"]::-webkit-search-results-decoration {
         border-radius: 28px;
     }
     
-    #current-engine-name, 
+    #current-engine-name,
+    .current-engine .arrow-icon,
     .button-text { 
         display: none; 
+    }
+
+    .engine-abbr {
+        display: block;
     }
     
     .engine-select-wrapper { 
@@ -613,6 +770,13 @@ input[type="search"]::-webkit-search-results-decoration {
     }
 
     .search-form.direct-mode .engine-select-wrapper {
+        width: auto;
+        min-width: 0;
+        max-width: 100px;
+        border-radius: 20px;
+    }
+
+    .search-form.direct-pending .engine-select-wrapper {
         width: auto;
         min-width: 0;
         max-width: 100px;
@@ -738,13 +902,13 @@ input[type="search"]::-webkit-search-results-decoration {
     right: 20px;
     background: var(--surface-color);
     color: var(--text-color);
-    padding: 14px 16px;
+    padding: 0;
     border-radius: 12px;
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+    box-shadow: var(--notification-shadow);
     z-index: 1000;
     opacity: 0;
     transform: translateY(-20px);
-    transition: all 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
     border: 1px solid var(--border-color);
     font-size: 14px;
     max-width: 400px;
@@ -753,17 +917,117 @@ input[type="search"]::-webkit-search-results-decoration {
     pointer-events: none;
 }
 
-/* 深色模式下的通知样式 */
+#notification.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.notification-inner {
+    position: relative;
+    padding: 14px 36px 14px 16px;
+}
+
+.notification-inner--confirm {
+    padding-bottom: 16px;
+}
+
+.notification-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color);
+    opacity: 0.45;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.notification-close:hover {
+    opacity: 0.85;
+    background: var(--hover-color);
+}
+
+.notification-close:focus-visible {
+    outline: 2px solid var(--focus-border-color);
+    outline-offset: 1px;
+    opacity: 0.85;
+}
+
+.notification-body {
+    max-height: min(70vh, 360px);
+    overflow-y: auto;
+}
+
+.notification-body--plain {
+    white-space: pre-wrap;
+}
+
+.notification-message {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.88;
+}
+
+.notification-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.notification-btn {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.notification-btn--cancel {
+    background: transparent;
+    color: var(--text-color);
+}
+
+.notification-btn--cancel:hover {
+    background: var(--hover-color);
+}
+
+.notification-btn--confirm {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--btn-text-color);
+}
+
+.notification-btn--confirm:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.notification-btn:focus-visible {
+    outline: 2px solid var(--focus-border-color);
+    outline-offset: 2px;
+}
+
 @media (prefers-color-scheme: dark) {
     #notification {
-        background: rgba(30, 41, 59, 0.95);
-        border-color: rgba(255, 255, 255, 0.2);
+        background: var(--notification-bg-dark);
+        border-color: var(--notification-border-dark);
     }
 }
 
 /* 在 style.css 中添加 */
 .notification-code {
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--code-bg);
     padding: 2px 6px;
     border-radius: 4px;
     font-family: monospace;
@@ -792,7 +1056,7 @@ input[type="search"]::-webkit-search-results-decoration {
 
 .notification-row code,
 .notification-note code {
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--code-bg);
     padding: 2px 6px;
     border-radius: 4px;
 }
@@ -818,7 +1082,7 @@ input[type="search"]::-webkit-search-results-decoration {
     .notification-row code,
     .notification-note code,
     .notification-code {
-        background: rgba(255, 255, 255, 0.12);
+        background: var(--code-bg);
     }
 }
 
@@ -826,5 +1090,12 @@ input[type="search"]::-webkit-search-results-decoration {
     .arrow-icon {
         width: 20px;
         height: 20px;
+    }
+
+    #notification {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
     }
 }
