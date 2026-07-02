@@ -18,15 +18,27 @@ body {
     background-image: radial-gradient(var(--page-pattern) 1px, transparent 1px);
     background-size: 30px 30px;
     overflow-x: hidden;
-    transition: background-color var(--transition-speed) ease-in-out;
+    transition: background-color var(--transition-speed) ease-in-out, color var(--transition-speed) ease-in-out;
 }
 
-.search-container { 
-    width: 95%; 
-    max-width: 800px; 
-    padding: 20px; 
+.search-container {
+    width: 95%;
+    max-width: 800px;
+    padding: 20px;
     box-sizing: border-box;
     margin-inline: auto;
+    animation: fadeInUp 0.45s ease both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .brand-mark {
@@ -87,7 +99,7 @@ body {
     color: var(--text-color);
     font-size: 13px;
     letter-spacing: 0.8px;
-    opacity: 0.45;
+    opacity: 0.55;
 }
 
 .input-hint {
@@ -193,7 +205,8 @@ body {
     transition:
         border-color 0.28s ease,
         box-shadow 0.28s ease,
-        border-style 0.15s ease;
+        border-style 0.15s ease,
+        height 0.25s ease;
     position: relative;
     height: 64px;
     padding-right: 0; 
@@ -393,16 +406,20 @@ input[type="search"]::-webkit-search-results-decoration {
     position: absolute; 
     top: calc(100% + 12px); 
     left: 0;
-    min-width: 190px; 
+    min-width: 190px;
+    max-height: 60vh;
+    overflow-y: auto;
     background-color: var(--surface-color);
-    backdrop-filter: blur(10px); 
+    backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
-    border-radius: 16px; 
+    border-radius: 16px;
     box-shadow: var(--engine-panel-shadow);
-    padding: 8px; 
-    z-index: 100; 
+    padding: 8px;
+    z-index: 100;
     list-style: none;
     transform-origin: top left;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
 }
 
 .engine-menu.active { 
@@ -546,12 +563,13 @@ input[type="search"]::-webkit-search-results-decoration {
     opacity: var(--hint-opacity); 
     flex-shrink: 0;
     user-select: none;
+    cursor: pointer;
     box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     transition: all 0.2s ease;
 }
 
 @media (prefers-color-scheme: dark) {
-    .shortcut-hint { 
+    .shortcut-hint {
         background-color: var(--shortcut-bg-dark); 
         border-color: var(--shortcut-border-dark);
         border-bottom-color: var(--shortcut-border-bottom-dark);
@@ -691,7 +709,7 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 /* 低分辨率屏幕优化 */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
     body {
         padding: var(--layout-offset-top-mobile) 8px var(--layout-offset-bottom);
     }
@@ -853,6 +871,7 @@ input[type="search"]::-webkit-search-results-decoration {
 
     .search-button.is-loading::after {
         animation: none;
+        border-color: rgba(255, 255, 255, 0.7);
     }
 }
 
@@ -1108,7 +1127,7 @@ input[type="search"]::-webkit-search-results-decoration {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
     .arrow-icon {
         width: 20px;
         height: 20px;

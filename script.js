@@ -895,6 +895,11 @@ function initApp(config) {
         }
     });
 
+    const shortcutHint = document.querySelector('.shortcut-hint');
+    shortcutHint.addEventListener('click', () => {
+        input.focus();
+    });
+
     input.addEventListener('keydown', (e) => {
         if (e.key !== 'Tab' || e.shiftKey) return;
 
