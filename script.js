@@ -425,6 +425,27 @@ function initApp(config) {
     let notificationTimeout = null;
     let confirmKeydownHandler = null;
 
+    const getBackdropEl = () => {
+        let backdrop = document.querySelector('.notification-backdrop');
+        if (!backdrop) {
+            backdrop = document.createElement('div');
+            backdrop.className = 'notification-backdrop';
+            document.body.appendChild(backdrop);
+        }
+        return backdrop;
+    };
+
+    const showBackdrop = () => {
+        getBackdropEl().classList.add('is-visible');
+    };
+
+    const hideBackdrop = () => {
+        const backdrop = document.querySelector('.notification-backdrop');
+        if (backdrop) {
+            backdrop.classList.remove('is-visible');
+        }
+    };
+
     const getNotificationEl = () => {
         let notification = document.getElementById('notification');
         if (!notification) {
@@ -442,6 +463,7 @@ function initApp(config) {
         if (!notification) return;
 
         notification.classList.remove('is-visible');
+        hideBackdrop();
 
         if (notificationTimeout) {
             clearTimeout(notificationTimeout);
@@ -486,6 +508,8 @@ function initApp(config) {
     };
 
     const showConfirm = ({ title, message, confirmText = t('confirm.defaultConfirm'), cancelText = t('confirm.defaultCancel'), onConfirm }) => {
+        hideNotification();
+        showBackdrop();
         const notification = getNotificationEl();
 
         notification.innerHTML = `
@@ -504,6 +528,14 @@ function initApp(config) {
             hideNotification();
             engineTrigger.focus();
         };
+
+        const backdrop = getBackdropEl();
+        const onBackdropClick = (e) => {
+            if (e.target === backdrop) {
+                cancel();
+            }
+        };
+        backdrop.addEventListener('click', onBackdropClick, { once: true });
 
         notification.querySelector('.notification-close').addEventListener('click', cancel);
         notification.querySelector('.notification-btn--cancel').addEventListener('click', cancel);
@@ -673,7 +705,9 @@ function initApp(config) {
 
     // --- 优化9: 输入框处理 ---
     const debouncedUpdateClearBtn = debounce(() => {
-        clearBtn.classList.toggle('visible', input.value.length > 0);
+        const hasValue = input.value.length > 0;
+        clearBtn.classList.toggle('visible', hasValue);
+        clearBtn.setAttribute('tabindex', hasValue ? '0' : '-1');
     }, settings.clearButtonDebounce);
 
     const handleInputChange = () => {
@@ -847,6 +881,7 @@ function initApp(config) {
     const clearInput = () => {
         input.value = '';
         clearBtn.classList.remove('visible');
+        clearBtn.setAttribute('tabindex', '-1');
         handleInputChange();
         input.focus();
     };
@@ -869,6 +904,7 @@ function initApp(config) {
             input.value = `${trimmed} `;
             handleInputChange();
             clearBtn.classList.add('visible');
+            clearBtn.setAttribute('tabindex', '0');
             featureHints?.classList.add('is-hidden');
         }
     });
@@ -927,7 +963,6 @@ function initApp(config) {
         }
 
         const searchBtn = form.querySelector('.search-button');
-        searchBtn.classList.add('is-loading');
 
         let targetUrl = "";
 
@@ -953,17 +988,35 @@ function initApp(config) {
             }
         }
 
-        // Keep the pressed state perceptible without making search feel slow.
-        setTimeout(() => {
-            try {
-                window.open(targetUrl, settings.openInNewTab ? '_blank' : '_self');
-            } catch (error) {
-                console.error('无法打开搜索结果:', error);
-                showNotification(t('notification.openFailed'));
-            } finally {
-                searchBtn.classList.remove('is-loading');
+        // Ensure the loading spinner is visible for at least MIN_SPINNER_MS
+        // so the user perceives the action was registered.
+        const MIN_SPINNER_MS = 350;
+        const loadingStartTime = Date.now();
+        searchBtn.classList.add('is-loading');
+
+        const doNavigate = () => {
+            const elapsed = Date.now() - loadingStartTime;
+            const remaining = Math.max(0, MIN_SPINNER_MS - elapsed);
+
+            const navigate = () => {
+                try {
+                    window.open(targetUrl, settings.openInNewTab ? '_blank' : '_self');
+                } catch (error) {
+                    console.error('无法打开搜索结果:', error);
+                    showNotification(t('notification.openFailed'));
+                } finally {
+                    searchBtn.classList.remove('is-loading');
+                }
+            };
+
+            if (remaining > 0) {
+                setTimeout(navigate, remaining);
+            } else {
+                navigate();
             }
-        }, settings.searchLoadingDelay); 
+        };
+
+        setTimeout(doNavigate, settings.searchLoadingDelay);
     });
 
     // ... 之后的代码保持不变 ...

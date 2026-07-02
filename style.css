@@ -895,6 +895,28 @@ input[type="search"]::-webkit-search-results-decoration {
     }
 }
 
+/* 确认对话框遮罩层 */
+.notification-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.32);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.notification-backdrop.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+    .notification-backdrop {
+        background: rgba(0, 0, 0, 0.5);
+    }
+}
+
 /* 新增：通知样式 */
 #notification {
     position: fixed;
